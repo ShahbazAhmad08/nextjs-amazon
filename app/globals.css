@@ -47,7 +47,7 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
   /* Base */
   --background: oklch(0.98 0.02 95);
@@ -143,5 +143,14 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities{
+  .header-button{
+    @apply cursor-pointer p-1 border border-transparent hover:border-white  rounded-[2px] hover:bg-white/10 transition-all duration-300;
+  }
+  .h1-bold{
+    @apply font-bold text-2xl lg:text-3xl;
   }
 }
