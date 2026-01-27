@@ -10,7 +10,7 @@ export default function Rating({
 }) {
   const fullStars = Math.floor(rating)
   const partialStar = rating % 1
-  const emptyStars = 5 - Math.ceil(rating)
+  const emptyStars = 5 - fullStars - (partialStar ? 1 : 0);
 
   return (
     <div
