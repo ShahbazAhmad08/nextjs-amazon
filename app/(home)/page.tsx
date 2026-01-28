@@ -6,6 +6,7 @@ import data from '@/lib/data'
 import { toSlug } from '@/lib/utils'
 import { Card, CardContent } from '@/components/ui/card'
 import ProductSlider from '@/components/shared/product/product-slider'
+import BrowsingHistoryList from '@/components/shared/browsing-history-list'
 
 async function Page() {
   const categories=(await getAllCategories()).slice(0,4)
@@ -75,7 +76,11 @@ async function Page() {
         <ProductSlider title={"Best selling slider" } products={bestSellingProducts}/>
       </CardContent>
     </Card>
-  </div>
+    </div>
+      <div className='p-4 bg-background'>
+        <BrowsingHistoryList />
+      </div>
+ 
   </>) 
 }
 
