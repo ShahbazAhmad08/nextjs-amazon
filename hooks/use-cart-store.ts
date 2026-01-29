@@ -40,15 +40,47 @@ const useCartStore = create(
             x.size === item.size
         )
 
+        let updatedCartItems: OrderItem[]
+
         if (existItem) {
           if (existItem.countInStock < quantity + existItem.quantity) {
             throw new Error('Not enough items in stock')
           }
+          updatedCartItems = items.map((x) =>
+            x.product === item.product &&
+            x.color === item.color &&
+            x.size === item.size
+              ? { ...existItem, quantity: existItem.quantity + quantity }
+              : x
+          )
         } else {
-          if (item.countInStock < item.quantity) {
+          if (item.countInStock < quantity) {
             throw new Error('Not enough items in stock')
           }
+          updatedCartItems = [...items, { ...item, quantity }]
         }
+
+        set({
+          cart: {
+            ...get().cart,
+            items: updatedCartItems,
+            ...(await calcDeliveryDateAndPrice({
+              items: updatedCartItems,
+              // shippingAddress,
+            })),
+          },
+        })
+
+        const foundItem = updatedCartItems.find(
+          (x) =>
+            x.product === item.product &&
+            x.color === item.color &&
+            x.size === item.size
+        )
+        if (!foundItem) {
+          throw new Error('Item not found in cart')
+        }
+        return foundItem.clientId
       },
       updateItem: async (item: OrderItem, quantity: number) => {
           const { items, } = get().cart
