@@ -1,18 +1,15 @@
-import {  ShoppingCartIcon } from "lucide-react";
-import Link from "next/link";
+// import {  ShoppingCartIcon } from "lucide-react";
+// import Link from "next/link";
 import CartButton from "./cart-button";
+import UserButton from "./user-button";
 
 export default function Menu() {
   return (
     <div className="flex justify-end">
-        <nav className="flex gap-3 w-full">
-            <Link href="/signin"className="flex flex-center header-button">
-           Hello, Sign in
-            </Link>
-            
-          <CartButton/>
-        </nav>
-     
+      <nav className="flex gap-3 w-full">
+        <UserButton />
+        <CartButton />
+      </nav>
     </div>
   );
 }

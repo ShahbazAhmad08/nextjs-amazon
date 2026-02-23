@@ -1,30 +1,34 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import data from '@/lib/data'
-import { connectToDatabase } from '.'
-import Product from './models/product.model'
-import { cwd } from 'process'
-import { loadEnvConfig } from '@next/env'
+import data from "@/lib/data";
+import { connectToDatabase } from ".";
+import Product from "./models/product.model";
+import { cwd } from "process";
+import { loadEnvConfig } from "@next/env";
+import User from "./models/user.model";
 
-loadEnvConfig(cwd())
+loadEnvConfig(cwd());
 
 const main = async () => {
   try {
-    const {products}=data
-    await connectToDatabase(process.env.MONGODB_URI)
+    const { products, users } = data;
+    console.log("seeding database...");
+    // console.log(products, users);
+    await connectToDatabase(process.env.MONGODB_URI);
 
-    await Product.deleteMany()
-    const createdProducts = await Product.insertMany(products)
+    await User.deleteMany();
+    const createdUser = await User.insertMany(users);
+    await Product.deleteMany();
+    const createdProducts = await Product.insertMany(products);
     console.log({
+      createdUser,
       createdProducts,
-      message:"seeded database successfully"
-
-    })
-    process.exit()
+      message: "seeded database successfully",
+    });
+    process.exit();
+  } catch (err) {
+    console.error(err);
+    // throw new Error("Failed to seed database");
   }
-  catch (err){
-    console.error(err)
-    throw new Error("Failed to seed database")
-  }
-}
+};
 
-main()
+main();
